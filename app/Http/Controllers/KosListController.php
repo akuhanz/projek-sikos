@@ -28,8 +28,8 @@ class KosListController extends Controller
         $daftarKos = Kos::query()
             ->where('status_verifikasi', 'terverifikasi')
             ->when($q !== '', fn ($w) => $w->where(
-                fn ($s) => $s->where('nama_kos', 'like', "%{$q}%")
-                             ->orWhere('alamat', 'like', "%{$q}%")
+                fn ($s) => $s->whereLike('nama_kos', 'like', "%{$q}%")
+                             ->orWhereLike('alamat', 'like', "%{$q}%")
             ))
             ->when($jenis, fn ($w) => $w->where('jenis_kos', $jenis))
             ->when($min !== null, fn ($w) => $w->where('harga', '>=', $min))

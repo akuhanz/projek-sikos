@@ -23,9 +23,9 @@ class PenggunaController extends Controller
         $daftar = User::withCount(['kos', 'pengajuan'])
             ->when($role, fn ($w) => $w->where('role', $role))
             ->when($q !== '', fn ($w) => $w->where(fn ($s) => $s
-                ->where('nama_lengkap', 'like', $like)
-                ->orWhere('username', 'like', $like)
-                ->orWhere('email', 'like', $like)))
+                ->whereLike('nama_lengkap', $like)
+                ->orWhereLike('username', $like)
+                ->orWhereLike('email', $like)))
             ->latest()
             ->paginate(15)
             ->withQueryString();

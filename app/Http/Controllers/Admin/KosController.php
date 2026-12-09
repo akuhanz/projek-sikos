@@ -35,9 +35,9 @@ class KosController extends Controller
         $daftar = Kos::with('pemilik:id_user,nama_lengkap')
             ->when($status !== 'semua', fn ($w) => $w->where('status_verifikasi', $status))
             ->when($q !== '', fn ($w) => $w->where(fn ($s) => $s
-                ->where('nama_kos', 'like', $like)
-                ->orWhere('alamat', 'like', $like)
-                ->orWhereHas('pemilik', fn ($p) => $p->where('nama_lengkap', 'like', $like))))
+                ->whereLike('nama_kos', $like)
+                ->orWhereLike('alamat', $like)
+                ->orWhereHas('pemilik', fn ($p) => $p->whereLike('nama_lengkap', 'like', $like))))
             ->when($jenis, fn ($w) => $w->where('jenis_kos', $jenis))
             ->when($idPemilik, fn ($w) => $w->where('id_user', $idPemilik))
             ->when($status === 'menunggu', fn ($w) => $w->oldest(), fn ($w) => $w->latest())

@@ -24,6 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 default       => '/pencari/dashboard',
             };
         });
+
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

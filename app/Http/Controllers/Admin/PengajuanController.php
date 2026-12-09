@@ -27,8 +27,8 @@ class PengajuanController extends Controller
         $daftar = PengajuanSewa::with(['kos:id_kos,nama_kos,id_user', 'kos.pemilik:id_user,nama_lengkap', 'pencari:id_user,nama_lengkap'])
             ->when($status, fn ($w) => $w->where('status', $status))
             ->when($q !== '', fn ($w) => $w->where(fn ($s) => $s
-                ->whereHas('pencari', fn ($p) => $p->where('nama_lengkap', 'like', $like))
-                ->orWhereHas('kos', fn ($k) => $k->where('nama_kos', 'like', $like))))
+                ->whereHas('pencari', fn ($p) => $p->whereLike('nama_lengkap', 'like', $like))
+                ->orWhereHas('kos', fn ($k) => $k->whereLike('nama_kos', 'like', $like))))
             ->when($idPencari, fn ($w) => $w->where('id_user', $idPencari))
             ->latest()
             ->paginate(15)
