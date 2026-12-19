@@ -9,9 +9,9 @@ class Penyimpanan
 {
     public static function fotoDisk(): string
     {
-        return config('filesystems.foto_disk', 'public');
+        return config('filesystems.default', 'public');
     }
-
+    
     public static function ktpDisk(): string
     {
         return config('filesystems.ktp_disk', 'local');
