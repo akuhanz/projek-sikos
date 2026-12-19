@@ -82,4 +82,15 @@ Route::middleware('auth')->group(function () {
         Route::patch('/pengajuan/{pengajuan}/batal', [PengajuanController::class, 'batalkan'])->name('pengajuan.batal');
         Route::patch('/pengajuan/{pengajuan}/akhiri', [PengajuanController::class, 'akhiri'])->name('pengajuan.akhiri');
     });
+    
+    Route::get('/cek-s3', function () {
+    return [
+        'disk'          => \App\Support\Penyimpanan::fotoDisk(),
+        'bucket'        => config('filesystems.disks.s3.bucket'),
+        'endpoint'      => config('filesystems.disks.s3.endpoint'),
+        'key_terisi'    => filled(config('filesystems.disks.s3.key')),
+        'secret_terisi' => filled(config('filesystems.disks.s3.secret')),
+        'key_panjang'   => strlen((string) config('filesystems.disks.s3.key')),
+    ];
+});
 });
