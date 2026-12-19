@@ -35,7 +35,7 @@
 
                             <div class="relative h-44 overflow-hidden bg-neutral-100">
                                 @if ($k->foto_url)
-                                    <img src="{{ $k->foto_url }}" alt="{{ $k->nama_kos }}" loading="lazy"
+                                    <img src="{{ Storage::disk('s3')->url($kos->foto) }}" alt="{{ $k->nama_kos }}" loading="lazy"
                                          class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                                 @endif
                                 <span class="absolute left-3 top-3 rounded-full bg-neutral-900/85 px-3 py-1 text-xs font-medium text-white backdrop-blur">

@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Support\Penyimpanan;
 
 class KosController extends Controller
 {
@@ -108,7 +109,7 @@ class KosController extends Controller
         // Foto, favorit, dan pengajuan ikut terhapus lewat cascade database
         DB::transaction(fn () => $kos->delete());
 
-        Storage::disk('public')->delete($berkas);
+        Penyimpanan::foto()->delete($berkas);
 
         return redirect()
             ->route('admin.kos.index', ['status' => 'semua'])

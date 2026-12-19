@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
+use App\Support\Penyimpanan;
 
 class Kos extends Model
 {
@@ -122,7 +123,7 @@ class Kos extends Model
     // Pemakaian: $kos->foto_url (null kalau belum ada foto utama)
     protected function fotoUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->foto ? asset('storage/' . $this->foto) : null);
+        return Attribute::get(fn () => Penyimpanan::urlFoto($this->foto));
     }
 
     // Ambil teks fasilitas milik kos ini yang termasuk dalam satu kelompok

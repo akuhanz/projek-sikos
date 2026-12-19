@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
+use App\Support\Penyimpanan;
 
 class KosController extends Controller
 {
@@ -199,9 +200,9 @@ class KosController extends Controller
 
         if ($request->hasFile('foto')) {
             if ($kos?->foto) {
-                Storage::disk('public')->delete($kos->foto);
+                Penyimpanan::foto()->delete($kos->foto);
             }
-            $data['foto'] = $request->file('foto')->store('kos', 'public');
+            $data['foto'] = $request->file('foto')->store('kos', Penyimpanan::fotoDisk());
         }
 
         return $data;
@@ -213,7 +214,7 @@ class KosController extends Controller
 
         foreach ($request->file('foto_luar', []) as $file) {
             $kos->galeri()->create([
-                'path'     => $file->store('kos/galeri', 'public'),
+                'path'     => $file->store('kos/galeri', Penyimpanan::fotoDisk()),
                 'kategori' => 'luar',
                 'urutan'   => ++$urutan,
             ]);
@@ -223,7 +224,7 @@ class KosController extends Controller
 
         foreach ($request->file('foto_dalam', []) as $i => $file) {
             $kos->galeri()->create([
-                'path'       => $file->store('kos/galeri', 'public'),
+                'path'       => $file->store('kos/galeri', Penyimpanan::fotoDisk()),
                 'kategori'   => 'dalam',
                 'keterangan' => trim((string) ($keterangan[$i] ?? '')) ?: null,
                 'urutan'     => ++$urutan,
@@ -241,7 +242,7 @@ class KosController extends Controller
         $fotos = FotoKos::where('id_kos', $kos->id_kos)->whereIn('id_foto', $ids)->get();
 
         foreach ($fotos as $foto) {
-            Storage::disk('public')->delete($foto->path);
+            Penyimpanan::foto()->delete($foto->path);
             $foto->delete();
         }
     }

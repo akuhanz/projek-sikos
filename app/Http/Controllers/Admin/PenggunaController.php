@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Support\Penyimpanan;
 
 class PenggunaController extends Controller
 {
@@ -46,7 +47,7 @@ class PenggunaController extends Controller
 
         DB::transaction(fn () => $user->delete());
 
-        Storage::disk('public')->delete($berkas);
+        Penyimpanan::foto()->delete($berkas);
 
         return back()->with('status', 'Akun ' . $nama . ' dan semua datanya dihapus.');
     }

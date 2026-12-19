@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\Penyimpanan;
 
 class FotoKos extends Model
 {
@@ -15,6 +16,6 @@ class FotoKos extends Model
     // Pemakaian: $foto->url
     protected function url(): Attribute
     {
-        return Attribute::get(fn () => asset('storage/' . $this->path));
+        return Attribute::get(fn () => Penyimpanan::urlFoto($this->path));
     }
 }
