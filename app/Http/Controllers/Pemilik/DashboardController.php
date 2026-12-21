@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Pemilik;
 
 use App\Http\Controllers\Controller;
 use App\Models\Kos;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\PengajuanSewa;
+
 
 class DashboardController extends Controller
 {
@@ -78,8 +80,23 @@ class DashboardController extends Controller
             ]);
         }
 
-        $urutan    = ['merah' => 0, 'biasa' => 1, 'kuning' => 2];
-        $perhatian = collect($perhatian)->sortBy(fn ($p) => $urutan[$p['nada']])->values()->all();
+        $urutan = ['merah' => 0, 'biasa' => 1, 'kuning' => 2];
+
+        $semuaPerhatian = collect($perhatian)
+            ->sortBy(fn ($p) => $urutan[$p['nada']])
+            ->values();
+
+        // Pagination: 6 item per halaman, parameter ?hal=
+        $perPage = 6;
+        $halaman = LengthAwarePaginator::resolveCurrentPage('hal');
+
+        $perhatian = (new LengthAwarePaginator(
+            $semuaPerhatian->forPage($halaman, $perPage)->values(),
+            $semuaPerhatian->count(),
+            $perPage,
+            $halaman,
+            ['path' => request()->url(), 'pageName' => 'hal']
+        ))->fragment('perhatian');
 
         $butuhTelepon = blank($user->no_telp);
 

@@ -40,13 +40,13 @@
             </div>
         @endif
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
 
             {{-- Perlu perhatian --}}
-            <section class="rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="judul-perhatian">
+            <section id="perhatian" class="scroll-mt-6 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="judul-perhatian">
                 <h2 id="judul-perhatian" class="text-base font-semibold">Perlu perhatian</h2>
 
-                @if ($butuhTelepon || count($perhatian))
+                @if ($butuhTelepon || $perhatian->count())
                     <ul class="mt-2 divide-y divide-neutral-200">
                         @if ($butuhTelepon)
                             <li class="py-3">
@@ -91,6 +91,12 @@
                             </li>
                         @endforeach
                     </ul>
+
+                    @if ($perhatian->hasPages())
+                        <div class="mt-4">
+                            {{ $perhatian->links('pagination.kos') }}
+                        </div>
+                    @endif
                 @else
                     <p class="mt-2 text-sm text-neutral-600">Semua aman. Tidak ada yang perlu kamu tindaklanjuti sekarang.</p>
                 @endif
